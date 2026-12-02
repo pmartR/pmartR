@@ -8,4 +8,5 @@ Fixed package deprecations that arose from an update to RcppArmadillo. Includes 
 
 # Version 2.5.2 December, 2026
 
-Fixed errors pertaining to unused arguments when working with S4Vectors and deprecations that arose from changes with the function structure. Includes changes to testing file test_normalize_spans.R where function messages/warnings were the caues of warnings with devtools::test()
+Fixed errors pertaining to unused arguments when working with S4Vectors and deprecations that arose from changes with the function structure and from external vectors in selections for tidyselect in protein_quant. Includes changes to testing file test_normalize_spans.R where function messages/warnings were the cause of warnings with devtools::test().
+Local R CMD Checks did lead to one NOTE: checking for future file timestamps ... NOTE unable to verify current time. This NOTE is due to the check environment being unable to connect to the external time verification server.
