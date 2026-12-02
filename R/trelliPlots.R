@@ -1606,7 +1606,7 @@ trelli_foldchange_bar <- function(trelliData,
       # Make bar plot 
       bar <- ggplot2::ggplot(DF, ggplot2::aes(x = Comparison, y = fold_change, fill = Comparison, color = Significance)) +
         ggplot2::geom_bar(stat = "identity") +
-        ggplot2::scale_color_manual(values = structure(c("black", NA), .Names = c(attr(DF, "LessThan"), attr(DF, "GreaterThan"))), na.value = NA)
+        ggplot2::scale_color_manual(values = structure(c("black", NA), names = c(attr(DF, "LessThan"), attr(DF, "GreaterThan"))), na.value = NA)
     } else {
       # Make bar plot
       bar <- ggplot2::ggplot(DF, ggplot2::aes(x = Comparison, y = fold_change, fill = Comparison)) +
@@ -1861,7 +1861,7 @@ trelli_foldchange_boxplot <- function(trelliData,
       # Add include_points
       if (include_points) {
         boxplot <- boxplot + ggplot2::geom_jitter(ggplot2::aes(shape = Significance), height = 0, width = 0.25) +
-          ggplot2::scale_shape_manual(values = structure(c(17, 16), .Names = c(attr(DF, "LessThan"), attr(DF, "GreaterThan"))))
+          ggplot2::scale_shape_manual(values = structure(c(17, 16), names = c(attr(DF, "LessThan"), attr(DF, "GreaterThan"))))
       }
       
     } else {
@@ -2114,7 +2114,7 @@ trelli_foldchange_heatmap <- function(trelliData,
         ggplot2::labs(fill = "Fold Change") + ggplot2::ggtitle(title) + 
         ggplot2::scale_fill_gradient(low = "blue", high = "red", na.value = "white") +
         ggplot2::geom_point(ggplot2::aes(color = Significance)) + 
-        ggplot2::scale_color_manual(values = structure(c("black", NA), .Names = c(attr(DF, "LessThan"), attr(DF, "GreaterThan"))), na.value = NA)
+        ggplot2::scale_color_manual(values = structure(c("black", NA), names = c(attr(DF, "LessThan"), attr(DF, "GreaterThan"))), na.value = NA)
       
     } else {
     
@@ -2389,14 +2389,14 @@ trelli_foldchange_volcano <- function(trelliData,
         volcano <- ggplot2::ggplot(DF, ggplot2::aes(x = fold_change, y = -log10(.data$p_value), color = Significance)) +
           ggplot2::geom_point() + ggplot2::theme_bw() + ggplot2::ggtitle(title) +
           ggplot2::scale_color_manual(values = structure(c("blue", "red", "black"), 
-                                                         .Names = c(LowSig, HighSig, NoSig))) +
+                                                         names = c(LowSig, HighSig, NoSig))) +
           ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5)) +
           ggplot2::xlab("Fold Change") + ggplot2::ylab("-Log10 P Value") 
       } else {
         volcano <- ggplot2::ggplot(DF, ggplot2::aes(x = fold_change, y = -log10(p_value_anova), color = Significance)) +
           ggplot2::geom_point() + ggplot2::theme_bw() + ggplot2::ggtitle(title) +
           ggplot2::scale_color_manual(values = structure(c("blue", "red", "black"), 
-                                                         .Names = c(LowSig, HighSig, NoSig))) +
+                                                         names = c(LowSig, HighSig, NoSig))) +
           ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5)) +
           ggplot2::xlab("Fold Change") + ggplot2::ylab("-Log10 P Value") 
       }

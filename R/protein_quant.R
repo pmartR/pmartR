@@ -299,16 +299,16 @@ protein_quant <- function(pepData, method, isoformRes = NULL,
       # Use either the original or isoform e_meta depending on the input.
         pepData$e_meta <- pepData$e_meta %>%
           dplyr::group_by(!!dplyr::sym(emeta_cname)) %>%
-          dplyr::mutate(dplyr::across(emeta_cols, \(x) paste(unique(x), collapse = emeta_cols_sep)))
+          dplyr::mutate(dplyr::across(dplyr::all_of(emeta_cols), \(x) paste(unique(x), collapse = emeta_cols_sep)))
       } else {
         results$e_meta <- results$e_meta %>%
           dplyr::group_by(!!dplyr::sym(emeta_cname)) %>%
-          dplyr::mutate(dplyr::across(emeta_cols, \(x) paste(unique(x), collapse = emeta_cols_sep)))
+          dplyr::mutate(dplyr::across(dplyr::all_of(emeta_cols), \(x) paste(unique(x), collapse = emeta_cols_sep)))
       }
     } else {
       e_meta <- e_meta %>%
         dplyr::group_by(!!dplyr::sym(emeta_cname)) %>%
-        dplyr::mutate(dplyr::across(emeta_cols, \(x) paste(unique(x), collapse = emeta_cols_sep)))
+        dplyr::mutate(dplyr::across(dplyr::all_of(emeta_cols), \(x) paste(unique(x), collapse = emeta_cols_sep)))
     }
   }
 

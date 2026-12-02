@@ -300,7 +300,7 @@ test_that('SPANS correctly spans the data', {
   set.seed(6)
 
   # Run the spans function with the default settings.
-  spansiard <- spans_procedure(pdata,
+  spansiard <- suppressWarnings(spans_procedure(pdata,
     params = list(
       "los" = list(0.05),
       "ppp" = list(0.5),
@@ -310,7 +310,7 @@ test_that('SPANS correctly spans the data', {
     n_iter = 50,
     parallel = FALSE,
     verbose = FALSE
-  )
+  ))
 
   # Start sleuthing!
   expect_s3_class(spansiard, "SPANSRes")
@@ -327,7 +327,7 @@ test_that('SPANS correctly spans the data', {
   # set the actual values that are selected to calculate the background
   # distribution will be different because the order of the columns is
   # different.
-  spans_eggs <- spans_procedure(pdata_eggs,
+  spans_eggs <- suppressWarnings(spans_procedure(pdata_eggs,
     params = list(
       "los" = list(0.05),
       "ppp" = list(0.5),
@@ -337,7 +337,7 @@ test_that('SPANS correctly spans the data', {
     n_iter = 50,
     parallel = FALSE,
     verbose = FALSE
-  )
+  ))
 
   # Check the output of the scrambled data against the unscrambled data.
   expect_equal(spans_eggs, spandard_eggs)
