@@ -1,6 +1,6 @@
 # pmartR
 <!-- badges: start -->
-[![DOI](https://zenodo.org/badge/69275428.svg)](https://zenodo.org/badge/latestdoi/69275428)
+[![DOI](https://zenodo.org/badge/69275428.svg)](https://zenodo.org/records/6108668)
 [![R-CMD-check](https://github.com/pmartR/pmartR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/pmartR/pmartR/actions/workflows/R-CMD-check.yaml)
 [![CRAN status](https://www.r-pkg.org/badges/version/pmartR)](https://CRAN.R-project.org/package=pmartR)
 <!-- badges: end -->
