@@ -14,3 +14,4 @@ tests/testthat/test_MSnSet2pepData.R
 ^LICENSE\.md$
 ^DISCLAIMER\.md$
 ^data-raw$
+^tests/testthat/_snaps$
