@@ -1,7 +1,7 @@
 Package: pmartR
 Type: Package
 Title: Panomics Marketplace - Quality Control and Statistical Analysis for Panomics Data
-Version: 2.5.2
+Version: 2.5.2.9000
 Date: 2026-12-8
 Authors@R: c(
     person("Lisa", "Bramer", , "lisa.bramer@pnnl.gov", role = c("aut", "cre")),
